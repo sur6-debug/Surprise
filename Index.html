@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Riddhiman!</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#FFD700;--rose:#FF4E8C;--deep:#0a0010;--purple:#6A0DAD;--fire:#FF5500;--cyan:#00FFCC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--deep);font-family:'Rajdhani',sans-serif;overflow-x:hidden;min-height:100vh;cursor:none}
+#bgC,#fwC{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
+#bgC{z-index:0}#fwC{z-index:1}
+#cursor{position:fixed;width:18px;height:18px;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);font-size:16px;line-height:1}
+#cursorDot{position:fixed;width:6px;height:6px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);box-shadow:0 0 6px var(--gold)}
+#musicBtn{position:fixed;bottom:30px;right:30px;z-index:200;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--rose));border:2px solid rgba(255,215,0,.4);color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(255,78,140,.5);transition:transform .2s,box-shadow .2s;animation:mPulse 2s ease-in-out infinite}
+#musicBtn:hover{transform:scale(1.15)}
+@keyframes mPulse{0%,100%{box-shadow:0 4px 20px rgba(255,78,140,.5)}50%{box-shadow:0 4px 30px rgba(255,78,140,.9),0 0 50px rgba(255,78,140,.3)}}
+.note{position:fixed;pointer-events:none;z-index:6;animation:noteFly linear infinite;opacity:.7}
+@keyframes noteFly{0%{transform:translateY(0) translateX(0) rotate(0);opacity:.7}100%{transform:translateY(-100vh) translateX(40px) rotate(360deg);opacity:0}}
+#progressBar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--rose),var(--gold),var(--cyan));z-index:200;transition:width .6s cubic-bezier(.16,1,.3,1);box-shadow:0 0 10px var(--gold)}
+#cardCounter{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:200;font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.4);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:6px 18px;border-radius:50px;backdrop-filter:blur(10px);transition:all .5s}
+.bc{position:fixed;width:100%;height:100%;top:0;left:0;z-index:2;pointer-events:none;overflow:hidden}
+.balloon{position:absolute;bottom:-150px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:floatUp linear infinite;opacity:.85}
+.balloon::after{content:'';position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);width:1.5px;height:20px;background:rgba(255,255,255,.5)}
+@keyframes floatUp{0%{transform:translateY(0) translateX(0) rotate(-5deg);opacity:0}5%{opacity:.85}50%{transform:translateY(-50vh) translateX(30px) rotate(5deg)}100%{transform:translateY(-115vh) translateX(-20px) rotate(-3deg);opacity:0}}
+.petal{position:fixed;top:-20px;animation:petalFall linear infinite;z-index:3;pointer-events:none}
+@keyframes petalFall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg) translateX(80px);opacity:.2}}
+.sparkle{position:fixed;pointer-events:none;z-index:4;animation:spkAnim ease-in-out infinite}
+@keyframes spkAnim{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1.4) rotate(180deg)}}
+.confp{position:fixed;top:-10px;opacity:.9;pointer-events:none;z-index:5;animation:cfall linear infinite}
+@keyframes cfall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg) skewX(30deg);opacity:0}}
+.hrain{position:fixed;top:-30px;pointer-events:none;z-index:3;animation:hdrop linear infinite}
+@keyframes hdrop{0%{transform:translateY(-30px) rotate(-10deg);opacity:1}100%{transform:translateY(110vh) rotate(10deg);opacity:0}}
+.str{position:fixed;pointer-events:none;z-index:100;animation:strf .8s ease-out forwards}
+@keyframes strf{0%{opacity:1;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(.3) translateY(-20px)}}
+.ripple{position:fixed;pointer-events:none;z-index:50;border-radius:50%;animation:rippleOut .7s ease-out forwards}
+@keyframes rippleOut{0%{transform:translate(-50%,-50%) scale(0);opacity:.6}100%{transform:translate(-50%,-50%) scale(4);opacity:0}}
+#app{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:60px 20px 100px}
+.hero{text-align:center;margin-bottom:60px;animation:hEnt 1.5s cubic-bezier(.16,1,.3,1) both}
+@keyframes hEnt{0%{opacity:0;transform:translateY(-60px) scale(.8);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
+.hsub{font-size:clamp(12px,2vw,16px);letter-spacing:8px;text-transform:uppercase;color:var(--rose);margin-bottom:10px;animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px var(--rose)}to{text-shadow:0 0 20px var(--rose),0 0 40px #ff007a}}
+.hname{font-family:'Dancing Script',cursive;font-size:clamp(52px,10vw,110px);font-weight:700;background:linear-gradient(135deg,var(--gold) 0%,#FFF5A0 30%,var(--rose) 60%,var(--gold) 100%);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s ease infinite;filter:drop-shadow(0 0 30px rgba(255,215,0,.5))}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hname.glitch{animation:shimmer 3s ease infinite,glitchAnim .3s steps(2) forwards}
+@keyframes glitchAnim{0%{clip-path:inset(20% 0 60% 0);transform:translate(-4px,0)}33%{clip-path:inset(60% 0 10% 0);transform:translate(4px,0)}66%{clip-path:inset(10% 0 70% 0);transform:translate(-2px,0)}100%{clip-path:none;transform:none}}
+.hbday{font-family:'Playfair Display',serif;font-size:clamp(20px,4vw,40px);color:#fff;letter-spacing:3px;margin-top:5px}
+.hemoji{animation:bEmo 1s ease-in-out infinite alternate;display:inline-block}
+@keyframes bEmo{from{transform:translateY(0) scale(1)}to{transform:translateY(-12px) scale(1.2)}}
+.age-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.3);border-radius:50px;padding:10px 24px;margin-top:16px;font-size:14px;letter-spacing:3px;color:rgba(255,255,255,.6);text-transform:uppercase;animation:hEnt 2s cubic-bezier(.16,1,.3,1) both;animation-delay:.5s}
+.age-num{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold);font-weight:700;text-shadow:0 0 20px var(--gold)}
+.cw{display:flex;flex-direction:column;align-items:center;width:100%;max-width:700px}
+.card{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,215,0,.25);border-radius:20px;padding:40px 44px;text-align:center;backdrop-filter:blur(20px);box-shadow:0 8px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);position:relative;overflow:hidden;opacity:0;transition:box-shadow .3s,transform .3s}
+.card:hover{box-shadow:0 12px 60px rgba(0,0,0,.6),0 0 80px rgba(255,215,0,.15);transform:translateY(-2px)}
+.card::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:sheen 4s ease-in-out infinite}
+@keyframes sheen{0%{left:-100%}50%,100%{left:150%}}
+.card.cg{background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(255,140,0,.05));border-color:rgba(255,215,0,.5)}
+.card.cp{background:linear-gradient(135deg,rgba(255,78,140,.08),rgba(180,0,100,.05));border-color:rgba(255,78,140,.4)}
+.card.cv{background:linear-gradient(135deg,rgba(106,13,173,.15),rgba(60,0,120,.1));border-color:rgba(180,80,255,.4)}
+.card.cf{background:linear-gradient(135deg,rgba(255,85,0,.1),rgba(200,0,0,.06));border-color:rgba(255,85,0,.4)}
+.card.reveal-drop{animation:rDrop .8s cubic-bezier(.34,1.56,.64,1) forwards}
+.card.reveal-flip{animation:rFlip 1s cubic-bezier(.16,1,.3,1) forwards}
+.card.reveal-spin{animation:rSpin 1s cubic-bezier(.16,1,.3,1) forwards}
+.card.reveal-zoom{animation:rZoom .8s cubic-bezier(.34,1.56,.64,1) forwards}
+.card.reveal-glow{animation:rGlow 1.2s ease forwards}
+.card.reveal-left{animation:rLeft .9s cubic-bezier(.16,1,.3,1) forwards}
+.card.reveal-right{animation:rRight .9s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes rDrop{from{opacity:0;transform:translateY(-80px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes rFlip{from{opacity:0;transform:perspective(600px) rotateY(90deg)}to{opacity:1;transform:perspective(600px) rotateY(0)}}
+@keyframes rSpin{from{opacity:0;transform:rotate(-15deg) scale(.7)}to{opacity:1;transform:none}}
+@keyframes rZoom{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes rGlow{from{opacity:0;filter:blur(20px) brightness(3)}to{opacity:1;filter:none}}
+@keyframes rLeft{from{opacity:0;transform:translateX(-80px) rotate(-3deg)}to{opacity:1;transform:none}}
+@keyframes rRight{from{opacity:0;transform:translateX(80px) rotate(3deg)}to{opacity:1;transform:none}}
+.cicon{font-size:48px;margin-bottom:14px;display:block;animation:ifl 3s ease-in-out infinite}
+@keyframes ifl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.clabel{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--rose);margin-bottom:10px;display:block}
+.ctitle{font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,34px);color:var(--gold);margin-bottom:16px;line-height:1.2;min-height:1.4em}
+.ctext{font-size:clamp(15px,2.5vw,19px);color:rgba(255,255,255,.85);line-height:1.75}
+.ctext strong{color:var(--gold);font-weight:700}
+.ctext em{color:var(--rose);font-style:normal;font-weight:600}
+.tw-cursor{color:var(--rose);animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.skbadge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(255,85,0,.2),rgba(255,215,0,.2));border:1px solid rgba(255,215,0,.5);border-radius:50px;padding:8px 20px;font-size:14px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-top:14px;animation:bp 2s ease-in-out infinite}
+@keyframes bp{0%,100%{box-shadow:0 0 8px rgba(255,215,0,.3)}50%{box-shadow:0 0 24px rgba(255,215,0,.7),0 0 40px rgba(255,85,0,.3)}}
+.ribbon{position:absolute;top:0;right:0;width:90px;height:90px;overflow:hidden}
+.ribbon span{position:absolute;top:22px;right:-24px;transform:rotate(45deg);background:linear-gradient(135deg,var(--rose),var(--purple));color:#fff;font-size:10px;font-weight:700;padding:4px 28px;white-space:nowrap}
+.conn{width:2px;height:60px;background:linear-gradient(to bottom,rgba(255,215,0,.6),rgba(255,78,140,.6));position:relative;opacity:0;transition:opacity .5s}
+.conn.vis{opacity:1}
+.conn::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:12px;height:12px;background:var(--gold);border-radius:50%;box-shadow:0 0 10px var(--gold);animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.6);opacity:.5}}
+.nbw{display:flex;justify-content:center;margin:30px 0;opacity:0;transition:opacity .5s}
+.nbw.vis{opacity:1}
+.nbtn{background:linear-gradient(135deg,var(--rose),var(--purple));color:#fff;border:none;padding:14px 36px;border-radius:50px;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 30px rgba(255,78,140,.4)}
+.nbtn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 40px rgba(255,78,140,.6)}
+.nbtn:active{transform:scale(.97)}
+.pdots{position:fixed;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:20}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s;cursor:pointer}
+.dot.active{background:var(--gold);box-shadow:0 0 10px var(--gold);transform:scale(1.5)}
+.cake-wrap{position:relative;display:inline-block;cursor:pointer}
+.cake-candle{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:20px;animation:candleFlicker .3s ease-in-out infinite alternate}
+@keyframes candleFlicker{from{transform:translateX(-50%) scale(1) rotate(-2deg)}to{transform:translateX(-50%) scale(1.1) rotate(2deg)}}
+.cake-blown .cake-candle{animation:blowOut .5s ease forwards}
+@keyframes blowOut{to{opacity:0;transform:translateX(-50%) translateY(-20px) scale(2)}}
+.wish-text{display:none;font-size:13px;color:var(--cyan);letter-spacing:3px;margin-top:12px;text-transform:uppercase;animation:hEnt .6s ease both}
+.replay-btn{display:none;margin-top:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,215,0,.3);color:var(--gold);padding:10px 28px;border-radius:50px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.replay-btn:hover{background:rgba(255,215,0,.12);box-shadow:0 0 20px rgba(255,215,0,.2)}
+#soundWave{position:fixed;bottom:94px;right:20px;display:flex;align-items:center;gap:3px;z-index:199;opacity:0;transition:opacity .5s}
+.wave-bar{width:3px;background:linear-gradient(to top,var(--rose),var(--gold));border-radius:3px;animation:waveBar .8s ease-in-out infinite alternate}
+@keyframes waveBar{from{height:4px}to{height:18px}}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-80px);background:rgba(10,0,16,.85);border:1px solid rgba(255,215,0,.4);color:#fff;padding:12px 28px;border-radius:50px;font-family:'Rajdhani',sans-serif;font-size:14px;letter-spacing:2px;z-index:300;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .5s;opacity:0;backdrop-filter:blur(20px);pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.footer{text-align:center;margin-top:60px;padding:30px;color:rgba(255,255,255,.3);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.footer span{color:var(--rose)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:rgba(255,215,0,.4);border-radius:2px}
+</style>
+</head>
+<body>
+<div id="cursor">✦</div>
+<div id="cursorDot"></div>
+<div id="progressBar" style="width:20%"></div>
+<div id="cardCounter">Card 1 of 5</div>
+<button id="musicBtn" title="Toggle Music">🎵</button>
+<audio id="bdayMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+<div id="soundWave">
+  <div class="wave-bar" style="animation-delay:0.0s;height:6px"></div>
+  <div class="wave-bar" style="animation-delay:0.1s;height:8px"></div>
+  <div class="wave-bar" style="animation-delay:0.2s;height:10px"></div>
+  <div class="wave-bar" style="animation-delay:0.3s;height:12px"></div>
+  <div class="wave-bar" style="animation-delay:0.4s;height:14px"></div>
+  <div class="wave-bar" style="animation-delay:0.5s;height:16px"></div>
+  <div class="wave-bar" style="animation-delay:0.6s;height:18px"></div>
+  <div class="wave-bar" style="animation-delay:0.7s;height:20px"></div>
+</div>
+<canvas id="bgC"></canvas>
+<canvas id="fwC"></canvas>
+<div class="bc" id="bc"></div>
+<div class="pdots" id="pd"></div>
+<div class="toast" id="toast"></div>
+<div id="app">
+  <div class="hero">
+    <p class="hsub">✦ A Special Day for a Special Soul "RIDDHI" ✦</p>
+    <h1 class="hname" id="heroName">Riddhiman</h1>
+    <p class="hbday">Happy Birthday <span class="hemoji">🎂</span></p>
+    <div class="age-badge">🎂 Celebrating Year <span class="age-num" id="ageNum">16</span> of Being Awesome</div>
+  </div>
+  <div class="cw">
+    <div class="card cg" id="card-0">
+      <div class="ribbon"><span>★ B-DAY</span></div>
+      <span class="cicon">🎉</span>
+      <span class="clabel">Welcome</span>
+      <h2 class="ctitle" id="t0"></h2>
+            <p class="ctext">Read everything very carefully and slowly!</em> 🎊</p>
+      <p class="ctext">Wishing you a very Happiest Birthday!   &mdash; May this year bring you <strong>happiness, success, and everything</strong>you are working towards.<em>And the god save from being offend</em> 🎊</p>
+    </div>
+    <div class="nbw vis" id="btn-0"><button class="nbtn" onclick="revealNext(1)">✨ Next ✨</button></div>
+    <div class="conn" id="cn-1" style="display:none"></div>
+    <div class="card cp" id="card-1" style="display:none">
+      <span class="cicon">🌟</span>
+      <span class="clabel">This is not to the god it's to you</span>
+      <h2 class="ctitle" id="t1"></h2>
+      <p class="ctext">I just hope this year you don't let my small mistakes offend you <strong>Riddhiman</strong> &mdash; If something ever offends you, please tell me instead of keeping it inside and blocking.<em>Please</em>. I never want offended feelings to create distance between us. 💫</p>
+    </div>
+    <div class="nbw" id="btn-1" style="display:none"><button class="nbtn" onclick="revealNext(2)">🌸 Continue 🌸</button></div>
+    <div class="conn" id="cn-2" style="display:none"></div>
+    <div class="card cf" id="card-2" style="display:none">
+      <span class="cicon">🔥</span>
+      <span class="clabel">    </span>
+      <h2 class="ctitle" id="t2"></h2>
+      <p class="ctext"><strong>Riddhi,</strong>i am <em> Rudra Thakur.</em>  <strong>The one who like you the most.I know you are not gonna know who i am.But still</strong> Buddy carries that signature swag, that sweetness in your words  <em>and a little anger</em> with quick mode Switching along with you .I literally love that the most ❤️</p>
+      <div class="skbadge">⭐ Answer of your questions ⭐</div>
+    </div>
+    <div class="nbw" id="btn-2" style="display:none"><button class="nbtn" onclick="revealNext(3)">💫 Keep Going 💫</button></div>
+    <div class="conn" id="cn-3" style="display:none"></div>
+    <div class="card cv" id="card-3" style="display:none">
+      <span class="cicon">🎁</span>
+      <span class="clabel">Birthday Wishes</span>
+      <h2 class="ctitle" id="t3"></h2>
+      <p class="ctext">May this year bring you <em>endless happiness</em>even through adjusting with me.  this holi was not good for U but for me this was the best till date. <strong>thankyou for this And hope you continue</strong> 🌈</p>
+    </div>
+    <div class="nbw" id="btn-3" style="display:none"><button class="nbtn" onclick="revealNext(4)">🎆 Grand Finale 🎆</button></div>
+    <div class="conn" id="cn-4" style="display:none"></div>
+    <div class="card cg" id="card-4" style="display:none">
+      <span class="cicon"><span class="cake-wrap" id="cakeWrap"><span class="cake-candle">🔥</span>🎂</span></span>
+      <span class="clabel">From The Heart</span>
+      <h2 class="ctitle" id="t4"></h2>
+      <p class="ctext" style="font-size:clamp(16px,2.8vw,22px);margin-top:10px"><em> Celebrate your day completely!</em><br><br><strong>I am not going to spoil your day like yesterday. Be happy. 🍰</strong><br><br>Jio hazaron saal &mdash; saal ke din hoon pachaas hazaa per mere sath! 🥳✨</p>
+      <p class="wish-text" id="wishText">💨 Wish made! May it come true! ⭐</p>
+      <button class="replay-btn" id="replayBtn" onclick="restartJourney()">🔄 Replay the Journey</button>
+    </div>
+  </div>
+  <div class="footer">Made with <span>♥</span> for Riddhiman &middot; Hope you liked this😊</div>
+</div>
+<script>
+// CUSTOM CURSOR
+const cur=document.getElementById('cursor'),curDot=document.getElementById('cursorDot');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  curDot.style.left=e.clientX+'px';curDot.style.top=e.clientY+'px';
+});
+
+// BG STARS + SHOOTING STARS
+const bgC=document.getElementById('bgC'),bgX=bgC.getContext('2d');
+function rsz(){bgC.width=window.innerWidth;bgC.height=window.innerHeight}rsz();window.addEventListener('resize',rsz);
+const stars=Array.from({length:220},()=>({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*1.8+.3,
